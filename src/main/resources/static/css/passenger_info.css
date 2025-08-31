@@ -1,0 +1,86 @@
+/* Body Background */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    margin: 0;
+    padding: 0;
+}
+
+/* Container Style */
+.container {
+    max-width: 650px;
+    background: white;
+    margin: 50px auto;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Header */
+h2 {
+    text-align: center;
+    color: #2C3E50;
+    margin-bottom: 30px;
+    font-size: 28px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+/* Seat Title */
+h4 {
+    color: #34495E;
+    margin-bottom: 5px;
+    font-size: 18px;
+}
+
+/* Label Styles */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #2C3E50;
+}
+
+/* Input Fields */
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #3498DB;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/* Submit Button */
+button[type="submit"] {
+    margin-top: 30px;
+    width: 100%;
+    background: linear-gradient(to right, #36D1DC, #5B86E5);
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.4s ease;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(to right, #5B86E5, #36D1DC);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

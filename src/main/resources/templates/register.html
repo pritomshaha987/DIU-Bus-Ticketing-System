@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="/css/login_page.css">
+</head>
+<body>
+<div class="container">
+    <div class="image-side">
+        <img src="/images/bus_logo2.jpg" alt="Register Visual">
+    </div>
+    <div class="form-side">
+        <img src="/images/logo2.png" alt="Site Logo" class="logo">
+        <h2>Create Account</h2>
+        <form method="post" th:action="@{/register}" th:object="${user}" onsubmit="return validatePasswords()">
+            <input type="text" th:field="*{fullName}" placeholder="Full Name" required>
+            <input type="text" th:field="*{universityId}" placeholder="University ID (e.g., 241-15-000)" required>
+            <input type="email" th:field="*{email}" placeholder="Email" required>
+
+            <!-- Password -->
+            <input type="password" id="password" th:field="*{password}" placeholder="Password" required>
+
+            <!-- Confirm Password -->
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+            <select th:field="*{role}" required>
+                <option value="" disabled selected>Select Role</option>
+                <option value="STUDENT">Student</option>
+                <option value="TEACHER">Teacher</option>
+            </select>
+
+            <button type="submit" class="btn-blue">Register</button>
+
+            <!-- Forgot Password Button (placeholder for future work) -->
+            <a href="/forgot-password" class="btn-blue" style="display:inline-block;text-align:center;margin-top:10px;">Forgot Password</a>
+
+            <p>Already have an account? <a href="/login">Login</a></p>
+        </form>
+
+        <!-- Error Message -->
+        <p id="errorMsg" style="color:red;display:none;text-align:center;margin-top:10px;">Passwords do not match!</p>
+
+    </div>
+</div>
+
+<script>
+    function validatePasswords() {
+        let pass = document.getElementById("password").value;
+        let confirmPass = document.getElementById("confirmPassword").value;
+        let errorMsg = document.getElementById("errorMsg");
+
+        if (pass !== confirmPass) {
+            errorMsg.style.display = "block";
+            return false;
+        }
+        errorMsg.style.display = "none";
+        return true;
+    }
+</script>
+
+</body>
+</html>

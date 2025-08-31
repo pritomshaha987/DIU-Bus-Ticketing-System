@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User List</title>
+    <link rel="stylesheet" th:href="@{/css/user-list.css}">
+</head>
+<body>
+<div class="container">
+    <h2>All Registered Users</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>User ID</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.fullName}"></td>
+            <td th:text="${user.universityId}"></td>
+            <td th:text="${user.email}"></td>
+            <td>
+                <a th:href="@{'/admin/user/edit/' + ${user.id}}" class="edit">Edit</a>
+                <a th:href="@{'/admin/user/delete/' + ${user.id}}" class="delete">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <a href="/admin/dashboard" class="back-link">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

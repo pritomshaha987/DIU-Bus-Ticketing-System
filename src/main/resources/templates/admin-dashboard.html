@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+</head>
+<body>
+
+<header class="navbar d-flex align-items-center px-4 py-2 bg-white border-bottom">
+    <div class="logo">
+
+            <img src="/images/logo2.png" alt="Site Logo" style="height: 70px;">
+
+    </div>
+</header>
+
+<div class="dashboard-container">
+    <h1>Welcome to Admin Dashboard</h1>
+
+    <div class="card-container">
+        <a th:href="@{/admin/bus/add}" class="card">➕ Add New Bus</a>
+        <a th:href="@{/admin/buses}" class="card">🚌 View/Edit Buses</a>
+        <a th:href="@{/admin/users}" class="card">👤 View/Edit Users</a>
+        <a th:href="@{/admin/bookings}" class="card">📋 View All Bookings</a>
+        <a th:href="@{/admin/transactions}" class="card">💳 Transactions</a>
+        <a th:href="@{/admin/users/search}" class="card">🔍 Search Users</a>
+        <a th:href="@{/admin/logout}" class="card logout">🚪 Logout</a>
+    </div>
+
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <h3>Total Users</h3>
+
+            <p th:text="${totalUsers}">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Buses</h3>
+            <p th:text="${totalBuses}">0</p>
+        </div>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <style>
+        .footer {
+            background-color: #003566;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-logos img {
+            height: 30px;
+            margin: 0 10px;
+        }
+
+        .footer a {
+            color: #a0d0ff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .copy {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            margin: 0 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 30px;  /* Set the icon size */
+            height: 30px;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-icons img:hover {
+            opacity: 0.8;  /* Change opacity on hover */
+        }
+    </style>
+    <div class="footer-content">
+        <div class="footer-logos">
+            <img src="/images/bkash_logo.png" alt="bKash">
+            <img src="/images/nagad_logo.png" alt="Nagad">
+            <img src="/images/mastercard_logo.png" alt="MasterCard">
+            <img src="/images/onecard_logo.png" alt="Onecard">
+        </div>
+        <p>The tickets are issued by University Bus Ticketing System and operated by Campus Transport Authority. All technical support provided by Team Integer.</p>
+        <p class="powered">Powered by <strong>TEAM_INTEGER</strong></p>
+        <p><a href="/terms">Terms and Conditions</a> | <a href="/privacy">Privacy Policy</a></p>
+        <p class="copy">&copy; 2025 University Bus Ticket. Safe, Comfortable & Reliable.</p>
+
+        <div class="social-icons">
+            <a href="https://facebook.com" target="_blank"><img src="/images/facebook.png" alt="Facebook"></a>
+            <a href="https://youtube.com" target="_blank"><img src="/images/youtube.png" alt="YouTube"></a>
+            <a href="https://twitter.com" target="_blank"><img src="/images/twitter.png" alt="Twitter"></a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

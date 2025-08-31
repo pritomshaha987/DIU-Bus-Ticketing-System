@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Bus Ticket Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            color: #333;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #003566;
+            margin-top: 50px;
+            font-size: 36px;
+        }
+
+        /* Team Section */
+        .team-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        /* Team Leader */
+        .team-leader {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            margin: 20px;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        .team-leader:hover {
+            transform: scale(1.05);
+        }
+        .team-leader img {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+        }
+        .team-leader h3 {
+            color: #003566;
+            margin: 10px 0;
+        }
+        .team-leader p {
+            color: #555;
+        }
+
+        /* Members Section (2 members in each row) */
+        .team-members {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            margin: 20px;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: scale(1.05);
+        }
+        .team-member img {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+        }
+        .team-member h3 {
+            color: #003566;
+            margin: 10px 0;
+        }
+        .team-member p {
+            color: #555;
+        }
+
+        /* Ticketing Info */
+        .ticket-info {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .card {
+            background: linear-gradient(to right, #608de3, #ACB6E5);
+            width: 45%;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .card h3 {
+            color: #003566;
+            margin-bottom: 15px;
+        }
+        .card p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .buttons a {
+            background-color: #003566;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: background-color 0.3s;
+        }
+        .buttons a:hover {
+            background-color: #00508d;
+        }
+
+    </style>
+</head>
+<body>
+
+<header class="navbar d-flex align-items-center px-4 py-2 bg-white border-bottom">
+    <div class="logo">
+
+        <a href="/dashboard">
+            <img src="/images/logo2.png" alt="Site Logo" style="height: 70px;">
+        </a>
+    </div>
+</header>
+
+<div class="container">
+    <h1>About Us</h1>
+
+
+
+    <div class="ticket-info">
+        <p>We provide a seamless and easy-to-use online bus ticket booking system for all your travel needs. Our platform is designed to offer fast and secure bookings.</p>
+    </div>
+
+
+    <div class="cards-container">
+        <div class="card">
+            <h3>Our Goals</h3>
+            <p>Our goal is to provide a hassle-free ticket booking experience that allows passengers to book tickets quickly, securely, and efficiently.</p>
+        </div>
+        <div class="card">
+            <h3>Achievements</h3>
+            <p>We have successfully served over 1 million customers, delivering a reliable and user-friendly experience in the bus ticketing industry.</p>
+        </div>
+    </div>
+
+
+    <div class="team-container">
+
+        <div class="team-leader">
+            <img src="/images/Pritom.jpg" alt="Team Leader">
+
+            <h3>Pritom Kumar Shaha</h3>
+            <p>Team Leader</p>
+
+            <p>ID: 241-15-277</p>
+        </div>
+    </div>
+
+
+    <div class="team-members">
+        <div class="team-member">
+            <img src="/images/pias.jpg" alt="Member 1">
+
+            <h3>Himadry Shekhar Pias</h3>
+            <p>Developer</p>
+
+            <p>ID: 241-15-349</p>
+        </div>
+        <div class="team-member">
+            <img src="/images/zeba.jpg" alt="Member 2">
+
+            <h3>Zeba Anika</h3>
+            <p>Designer</p>
+
+            <p>ID: 241-15-839</p>
+        </div>
+    </div>
+
+    <div class="team-members">
+        <div class="team-member">
+            <img src="/images/shokal.jpg" alt="Member 3">
+
+
+            <h3>Wasifa Zaman</h3>
+            <p>DataBase Management</p>
+            <p>ID: 241-15-519</p>
+        </div>
+        <div class="team-member">
+            <img src="/images/ayesha.jpg" alt="Member 4">
+            <h3>Ayesha Siddika</h3>
+            <p>Site Tester</p>
+            <p>ID: 241-15-050</p>
+        </div>
+    </div>
+
+
+
+    <!-- Buttons -->
+    <div class="buttons">
+        <a href="https://www.example.com" target="_blank">Visit Our Website</a>
+        <a href="https://www.example2.com" target="_blank">Our Blog</a>
+    </div>
+</div>
+
+
+<footer class="footer">
+  <style>
+    .footer {
+    background-color: #003566;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    }
+
+    .footer-logos img {
+    height: 30px;
+    margin: 0 10px;
+    }
+
+    .footer a {
+    color: #a0d0ff;
+    text-decoration: none;
+    }
+
+    .footer a:hover {
+    text-decoration: underline;
+    }
+
+    .copy {
+    font-size: 14px;
+    margin-top: 10px;
+    }
+
+    .social-icons {
+    margin-top: 20px;
+    }
+
+    .social-icons a {
+    margin: 0 15px;
+    transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover {
+    transform: scale(1.1);  /* Slight zoom-in effect */
+    }
+
+    .social-icons img {
+    width: 30px;  /* Set the icon size */
+    height: 30px;
+    transition: opacity 0.3s ease;
+    }
+
+    .social-icons img:hover {
+    opacity: 0.8;  /* Change opacity on hover */
+    }
+  </style>
+
+    <div class="footer-content">
+        <div class="footer-logos">
+            <img src="/images/bkash_logo.png" alt="bKash">
+            <img src="/images/nagad_logo.png" alt="Nagad">
+            <img src="/images/mastercard_logo.png" alt="MasterCard">
+            <img src="/images/onecard_logo.png" alt="Onecard">
+        </div>
+        <p>The tickets are issued by University Bus Ticketing System and operated by Campus Transport Authority. All technical support provided by Team Integer.</p>
+        <p class="powered">Powered by <strong>TEAM_INTEGER</strong></p>
+        <p><a href="/terms">Terms and Conditions</a> | <a href="/privacy">Privacy Policy</a></p>
+        <p class="copy">&copy; 2025 University Bus Ticket. Safe, Comfortable & Reliable.</p>
+
+        <div class="social-icons">
+            <a href="https://facebook.com" target="_blank"><img src="/images/facebook.png" alt="Facebook"></a>
+            <a href="https://youtube.com" target="_blank"><img src="/images/youtube.png" alt="YouTube"></a>
+            <a href="https://twitter.com" target="_blank"><img src="/images/twitter.png" alt="Twitter"></a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

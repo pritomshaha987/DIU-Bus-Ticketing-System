@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #69ecd5;
+        }
+
+        .contact-container {
+            width: 70%;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            flex: 1 1 250px;
+            background-color: #f8f8f8;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-item h3 {
+            color: #007bff;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .info-item p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .contact-form {
+            background-color: #f8f8f8;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .contact-form button {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background-color: #0056b3;
+        }
+
+        .footer {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contact-container">
+    <h1>Contact Us</h1>
+
+    <!-- Contact Info Section -->
+    <div class="contact-info">
+        <div class="info-item">
+            <h3>Address:</h3>
+            <p>Daffodil International University, Ashulia, Savar, Dhaka-1216, Bangladesh</p>
+        </div>
+        <div class="info-item">
+            <h3>Phone:</h3>
+            <p>+8801847-140037 (Transport Office)</p>
+            <p>09617901212 (Helpline)</p>
+        </div>
+        <div class="info-item">
+            <h3>Email:</h3>
+            <p>transportoffice@daffodilvarsity.edu.bd</p>
+            <p>support@diu.edu.bd</p>
+        </div>
+        <div class="info-item">
+            <h3>Office Hours:</h3>
+            <p>Saturday – Thursday: 9:00 AM – 5:00 PM</p>
+            <p>Friday: Closed</p>
+        </div>
+    </div>
+
+    <!-- Contact Form Section -->
+    <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <form action="#" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>&copy; 2025 Daffodil International University. All Rights Reserved.</p>
+</div>
+
+</body>
+</html>

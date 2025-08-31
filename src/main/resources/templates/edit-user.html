@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit User</title>
+    <link rel="stylesheet" th:href="@{/css/edit-user.css}">
+</head>
+<body>
+<div class="form-container">
+    <h2>Edit User</h2>
+    <form th:action="@{/admin/user/update}" th:object="${user}" method="post">
+        <input type="hidden" th:field="*{id}" />
+        <input type="text" th:field="*{fullName}" placeholder="Full Name" required>
+        <input type="text" th:field="*{universityId}" placeholder="User ID" required>
+        <input type="email" th:field="*{email}" placeholder="Email Address" required>
+        <button type="submit">Update User</button>
+    </form>
+    <a href="/admin/users" class="back-link">⬅ Back to User List</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Transactions Overview</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .status-success {
+            color: green;
+            font-weight: bold;
+        }
+        .status-failed {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h2>💳 All Transactions</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Ticket No</th>
+        <th>Passenger</th>
+        <th>Route</th>
+        <th>Seats</th>
+        <th>Total Fare</th>
+        <th>Payment Method</th>
+        <th>Payment Date</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="ticket : ${tickets}">
+        <td th:text="${ticket.ticketNumber}">TK-0001</td>
+        <td th:text="${ticket.passengerName}">Name</td>
+        <td th:text="${ticket.routeName}">Route</td>
+        <td th:text="${ticket.seatNumbers}">Seats</td>
+        <td th:text="${ticket.totalFare + ' BDT'}">500 BDT</td>
+        <td th:text="${ticket.paymentMethod}">OneCard</td>
+        <td th:text="${ticket.paymentDate + ' ' + ticket.paymentTime}">Date</td>
+        <td><span class="status-success">✅ Done</span></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

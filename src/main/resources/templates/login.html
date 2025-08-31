@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Login</title>
+    <link rel="stylesheet" href="/css/login_page.css">
+</head>
+<body>
+<div class="container">
+    <div class="image-side">
+        <img src="/images/bus_logo2.jpg" alt="Login Visual">
+    </div>
+    <div class="form-side">
+        <img src="/images/logo2.png" alt="Site Logo" class="logo">
+        <h2>Login</h2>
+        <form method="post" th:action="@{/login}" th:object="${user}">
+            <input type="email" placeholder="Email" th:field="*{email}" required>
+            <input type="password" placeholder="Password" th:field="*{password}" required>
+            <button type="submit" class="btn-blue">Login</button>
+            <p>Don’t have an account? <a href="/register">Register</a></p>
+            <p th:if="${error}" style="color: red;" th:text="${error}"></p>
+        </form>
+    </div>
+</div>
+</body>
+</html>

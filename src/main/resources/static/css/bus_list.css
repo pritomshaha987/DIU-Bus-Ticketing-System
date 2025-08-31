@@ -1,0 +1,98 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+}
+
+
+
+/* Title Styling */
+.page-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* Card Styling */
+.custom-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.custom-card .card-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Buttons */
+.btn-success {
+    background-color: #1e7e34;
+    border: none;
+}
+
+.btn-info {
+    background-color: #00c8f0;
+    border: none;
+}
+
+/* Footer Styling */
+.footer {
+    background-color: #003566;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+}
+
+.footer-logos img {
+    height: 30px;
+    margin: 0 10px;
+}
+
+.footer a {
+    color: #a0d0ff;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.copy {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.social-icons {
+    margin-top: 20px;
+}
+
+.social-icons a {
+    margin: 0 15px;
+    transition: transform 0.3s ease;
+}
+
+.social-icons a:hover {
+    transform: scale(1.1);  /* Slight zoom-in effect */
+}
+
+.social-icons img {
+    width: 30px;  /* Set the icon size */
+    height: 30px;
+    transition: opacity 0.3s ease;
+}
+
+.social-icons img:hover {
+    opacity: 0.8;  /* Change opacity on hover */
+}
+
+
+

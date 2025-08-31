@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Dashboard</title>
+    <link rel="stylesheet" href="/css/staff-dashboard.css">
+    <script src="/js/html5-qrcode.min.js"></script>
+    <script src="/js/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<header class="navbar d-flex align-items-center justify-content-between px-4 py-2" style="background-color: #f8f9fa;">
+    <div class="logo">
+        <a href="/dashboard">
+            <img src="/images/logo2.png" alt="Site Logo" style="height: 70px;">
+        </a>
+    </div>
+</header>
+
+<div class="container">
+    <h1>Ticket Verification</h1>
+
+
+    <div class="input-container">
+        <label for="ticketNumber">Ticket Number:</label>
+        <input type="text" id="ticketNumber" placeholder="Enter Ticket Number">
+    </div>
+
+
+    <div class="button-container">
+        <div id="reader" style="width: 600px; height: 400px; display: none;"></div>
+          <button id="startScan" onclick="startScanner()">Start Scan</button>
+        <button id="stopScan" onclick="stopScanner()" style="display: none;">Stop Scan</button>
+
+
+
+            <button id="verifyButton" onclick="verifyTicket()">Verify Ticket</button>
+
+    </div>
+
+
+
+    <div id="validationResult">
+        <p id="resultMessage"></p>
+    </div>
+</div>
+
+<footer class="footer">
+    <style>
+        .footer {
+            background-color: #003566;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-logos img {
+            height: 30px;
+            margin: 0 10px;
+        }
+
+        .footer a {
+            color: #a0d0ff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .copy {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            margin: 0 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-icons img:hover {
+            opacity: 0.8;
+        }
+    </style>
+    <div class="footer-content">
+        <div class="footer-logos">
+            <img src="/images/bkash_logo.png" alt="bKash">
+            <img src="/images/nagad_logo.png" alt="Nagad">
+            <img src="/images/mastercard_logo.png" alt="MasterCard">
+            <img src="/images/onecard_logo.png" alt="Onecard">
+        </div>
+        <p>The tickets are issued by University Bus Ticketing System and operated by Campus Transport Authority. All technical support provided by Team Integer.</p>
+        <p class="powered">Powered by <strong>TEAM_INTEGER</strong></p>
+        <p><a href="/terms">Terms and Conditions</a> | <a href="/privacy">Privacy Policy</a></p>
+        <p class="copy">&copy; 2025 University Bus Ticket. Safe, Comfortable & Reliable.</p>
+
+        <div class="social-icons">
+            <a href="https://facebook.com" target="_blank"><img src="/images/facebook.png" alt="Facebook"></a>
+            <a href="https://youtube.com" target="_blank"><img src="/images/youtube.png" alt="YouTube"></a>
+            <a href="https://twitter.com" target="_blank"><img src="/images/twitter.png" alt="Twitter"></a>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+    let html5QrCode;
+    let isScanning = false;
+
+
+    function startScanner() {
+        if (isScanning) {
+            return;
+        }
+
+        isScanning = true;
+        document.getElementById("reader").style.display = "block";  // Show the camera area
+        document.getElementById("stopScan").style.display = "block"; // Show Stop button
+        document.getElementById("startScan").style.display = "none"; // Hide Start button
+
+
+        html5QrCode = new Html5Qrcode("reader");
+
+
+        html5QrCode.start(
+            { facingMode: "environment" },
+            {
+                fps: 10,
+                qrbox: 250
+            },
+            (decodedText, decodedResult) => {
+
+                document.getElementById("ticketNumber").value = decodedText;
+                stopScanner();
+            },
+            (errorMessage) => {
+                console.log(errorMessage);
+            }
+        ).catch(err => {
+
+            alert("Error starting camera: " + err);
+        });
+    }
+
+
+    function stopScanner() {
+        if (html5QrCode) {
+            html5QrCode.stop().then(() => {
+                console.log("QR Code Scanner stopped.");
+                isScanning = false;
+                document.getElementById("reader").style.display = "none";
+                document.getElementById("stopScan").style.display = "none";
+                document.getElementById("startScan").style.display = "block";
+            }).catch(err => {
+                console.log("Error stopping scanner: " + err);
+            });
+        }
+    }
+
+
+    function verifyTicket() {
+        const ticketNumber = document.getElementById("ticketNumber").value;
+        const resultMessage = document.getElementById("resultMessage");
+
+        if (ticketNumber) {
+
+            $.ajax({
+                url: "/api/ticket/verify",
+                method: "POST",
+                data: { ticketNumber: ticketNumber },
+                success: function(response) {
+                    resultMessage.textContent = response;
+                    resultMessage.style.color = response === "Valid Ticket!" ? "green" : "red";
+                },
+                error: function() {
+                    resultMessage.textContent = "Error verifying ticket.";
+                    resultMessage.style.color = "orange";
+                }
+            });
+        } else {
+            resultMessage.textContent = "Please enter a ticket number or scan a QR code.";
+            resultMessage.style.color = "orange";
+        }
+    }
+</script>
+
+</body>
+</html>

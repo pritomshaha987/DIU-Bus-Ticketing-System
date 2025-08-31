@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Purchased History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .ticket-container {
+            display: flex;
+            gap: 20px;
+
+            padding: 10px;
+        }
+
+        .ticket-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            min-width: 250px;
+            flex-shrink: 0;
+        }
+
+        .ticket-card h3 {
+            margin: 0 0 10px;
+            color: #333;
+        }
+
+        .ticket-card p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .ticket-card span {
+            font-weight: bold;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+<h2>My Purchased Tickets</h2>
+
+<div class="ticket-container">
+    <div th:each="ticket : ${tickets}" class="ticket-card">
+        <h3 th:text="${ticket.busName}">Bus Name</h3>
+        <p>From: <span th:text="${ticket.routeName}">Route Name</span></p>
+
+        <p>Fare: <span th:text="${ticket.totalFare}">0</span> BDT</p>
+        <p>Date: <span th:text="${ticket.journeyDate}">2025-08-08</span></p>
+        <p>Time: <span th:text="${ticket.journeyTime}">10:00 AM</span></p>
+    </div>
+</div>
+</body>
+</html>

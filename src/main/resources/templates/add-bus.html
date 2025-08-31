@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add New Bus</title>
+    <link rel="stylesheet" th:href="@{/css/add-bus.css}">
+</head>
+<body>
+<div class="form-container">
+    <h2>Add New Bus</h2>
+    <form th:action="@{/admin/bus/add}"  th:object="${bus}"  method="post">
+        <input type="text" th:field="*{busName}" placeholder="Bus Name" />
+        <input type="text" th:field="*{fromLocation}" placeholder="From" />
+        <input type="text" th:field="*{toLocation}" placeholder="To" />
+        <input type="date" th:field="*{journeyDate}" />
+        <input type="time" th:field="*{journeyTime}" />
+        <input type="number" th:field="*{availableSeats}" />
+        <input type="number" th:field="*{fare}" />
+
+        <button type="submit">Add Bus</button>
+    </form>
+    <a href="/admin/dashboard" class="back-link">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

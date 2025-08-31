@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Buses</title>
+    <link rel="stylesheet" th:href="@{/css/bus-list.css}">
+</head>
+<body>
+<div class="container">
+    <h2>All Buses</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Bus Name</th>
+            <th>Route</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Seats</th>
+            <th>Fare</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="bus : ${buses}">
+            <td th:text="${bus.id}">ID</td>
+            <td th:text="${bus.busName}">Bus Name</td>
+            <td th:text="${bus.fromLocation + ' - ' + bus.toLocation}">Route</td>
+            <td th:text="${#temporals.format(bus.journeyDate, 'yyyy-MM-dd')}">Date</td>
+            <td th:text="${#temporals.format(bus.journeyTime, 'HH:mm')}">Time</td>
+            <td th:text="${bus.availableSeats}">Seats</td>
+            <td th:text="${bus.fare} + ' BDT'">Fare</td>
+            <td>
+                <a th:href="@{'/admin/bus/edit/' + ${bus.id}}" class="edit">Edit</a>
+                <a th:href="@{'/admin/bus/delete/' + ${bus.id}}" class="delete">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <a href="/admin/dashboard" class="back-link">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

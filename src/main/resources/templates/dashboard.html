@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}" href="/css/dashboard.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">
+        <a href="/dashboard">
+            <img src="/images/logo2.png" alt="Site Logo" style="height: 70px;">
+        </a>
+    </div>
+    <nav class="nav-links">
+        <a href="/dashboard">🏠Home</a>
+        <a href="/contact-us">📨Contact Us</a>
+        <a href="/about-us">📚About Us</a>
+
+        <div class="dropdown">
+            <button class="dropbtn" onclick="toggleDropdown()">[[${session.loggedUser.fullName}]] ▾</button>
+            <div class="dropdown-content" id="profileDropdown">
+
+                <a><strong>Email:</strong> <span th:text="${user.email}">email@example.com</span></a>
+                <a><strong>ID:</strong> <span th:text="${user.universityId}">123456</span></a>
+                <hr/>
+                <a href="/profile">View Profile</a>
+                <a href="/purchased-history">Purchase History</a>
+                <a href="/update-password">Update Password</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+<!-- Notice Bar -->
+<div class="notice-bar">
+    <div class="notice-message">
+        🚌 This Web_App is Under Development By TEAM_INTEGER ! 🚌
+    </div>
+</div>
+
+
+
+
+
+<main class="main-section bg-cover bg-center py-16" style="background-image: url('/images/bus_logo111.png');">
+
+    <link href="/css/bootstrap2.min.css" rel="stylesheet">
+    <link href="/css/tailwind.min.css" rel="stylesheet">
+
+    <div class="container" style="position: relative; min-height: 400px;">
+        <link href="/css/bootstrap2.min.css" rel="stylesheet">
+
+        <link href="/css/tailwind.min.css" rel="stylesheet">
+        <div class="bg-white bg-opacity-90 p-6 rounded-2xl shadow-lg" style="position: absolute; top: 50%; transform: translateY(-50%); width: 100%;height: 100px">
+
+            <form action="/search" method="get" class="row g-4 align-items-center justify-content-center">
+
+                <!-- From -->
+                <div class="col-md-2">
+                    <input list="fromOptions" name="from" id="fromLocation"
+                           placeholder="From Location"
+                           class="form-control" required>
+                    <datalist id="fromOptions"></datalist>
+                </div>
+
+                <!-- To -->
+                <div class="col-md-2">
+                    <input list="toOptions" name="to" id="toLocation"
+                           placeholder="To Location"
+                           class="form-control" required>
+                    <datalist id="toOptions"></datalist>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-2">
+                    <input type="date" name="date" id="dateInput" class="form-control" required>
+                </div>
+
+                <!-- Time -->
+                <div class="col-md-2">
+                    <select name="time" id="timeInput" class="form-select" required>
+                        <option value="" disabled selected>Choose Time</option>
+                        <option value="07:00">07:00 AM</option>
+                        <option value="08:00">08:00 AM</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">01:00 PM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="15:00">03:00 PM</option>
+                        <option value="16:00">04:00 PM</option>
+                        <option value="17:00">05:00 PM</option>
+                    </select>
+                </div>
+
+                <!-- Search Button -->
+                <div class="col-md-2">
+                    <button type="submit"
+                            class="btn btn-primary w-100 py-2 fw-bold hover:bg-blue-700 transition">
+                        Search Bus
+                    </button>
+                </div>
+
+                <div th:if="${errorMessage != null}" style="color: red;">
+                    <p th:text="${errorMessage}"></p>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</main>
+
+
+
+<section class="bus-routes">
+    <h2>New Buses Joined Our Transport</h2>
+    <div class="routes-container">
+        <div class="route-card">
+            <img src="/images/bus1001.jpeg" alt="Dhaka to Cox's Bazar">
+            <div class="bus-name">Rojoni Gandha</div>
+            <div class="route-title">DSC To Narayanganj</div>
+        </div>
+        <div class="route-card">
+            <img src="/images/bus1002.jpg" alt="Dhaka to Rajshahi">
+            <div class="bus-name">Singdha</div>
+            <div class="route-title">DSC To Dhanmandi</div>
+        </div>
+        <div class="route-card">
+            <img src="/images/bus1003.jpeg" alt="Dhaka to Barisal">
+            <div class="bus-name">Shiuli</div>
+            <div class="route-title">DSC To Baypal</div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+<section class="instruction-section">
+    <div class="instruction-image">
+        <img src="/images/instruction_logo.png" alt="Instruction Image">
+    </div>
+    <div class="instruction-text">
+        <h2>Instructions to Purchase Tickets</h2>
+        <ul>
+            <li>➡ Tickets can be bought online two days in advance.</li>
+            <li>➡ Pay via Bkash, Nagad, Mastercard, 1Card.</li>
+            <li>➡ Be at the bus stop at least 5 minutes before the scheduled time.</li>
+            <li>➡ Keep your student ID with you for verification during boarding.</li>
+            <li>➡ In case of unsuccessful ticket purchase, contact the transport office.</li>
+            <li>➡ Seats are limited, so book in Advance.</li>
+            <li>➡ One ticket is valid for one person only; sharing is not allowed.</li>
+
+        </ul>
+    </div>
+</section>
+
+
+
+<section class="instruction-flow-section">
+    <h2 class="flow-title">How It Works</h2>
+    <div class="flow-container">
+        <div class="flow-item">
+            <img src="/images/account_logo.png" alt="Register">
+            <h3>Register Account</h3>
+            <p>By registering the website you will be able to buy Ticket</p>
+        </div>
+        <div class="flow-item">
+            <img src="/images/searchbus_logo.png" alt="Search Bus">
+            <h3>Search Bus</h3>
+            <p>You Select From,To,Date & Time to Continue for Bus Search</p>
+        </div>
+        <div class="flow-item">
+            <img src="/images/availablebus_logo.png" alt="Available Bus">
+            <h3>Available Bus</h3>
+            <p>User see the available buses and also see the bus location & available for book seats</p>
+        </div>
+        <div class="flow-item">
+            <img src="/images/seat_logo2.png" alt="Seat">
+            <h3>Seat</h3>
+            <p>Users will select maximum 4 seats & see the total fare </p>
+        </div>
+        <div class="flow-item">
+            <img src="/images/passenger_logo.png" alt="Passenger Info">
+            <h3>Passenger Info</h3>
+            <p>Users Fillup their passenger details with their Name & University ID number</p>
+        </div>
+        <div class="flow-item">
+            <img src="/images/payment_logo.png" alt="Payment">
+            <h3>Payment</h3>
+            <p>Users can Select their Payment Method with payment process</p>
+        </div>
+        <div class="flow-item">
+            <img src="/images/ticket_logo.jpeg" alt="Ticket">
+            <h3>Ticket</h3>
+            <p>Users can see their ticket info with all Information</p>
+        </div>
+        <div class="flow-item">
+            <img src="/images/pdf_logo.png" alt="Download Ticket & Enjoy">
+            <h3>Download Ticket & Enjoy</h3>
+            <p>Users can download their ticket pdf file and also use it soft or hard copy</p>
+        </div>
+    </div>
+</section>
+
+
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logos">
+            <img src="/images/bkash_logo.png" alt="bKash">
+            <img src="/images/nagad_logo.png" alt="Nagad">
+            <img src="/images/mastercard_logo.png" alt="MasterCard">
+            <img src="/images/onecard_logo.png" alt="Onecard">
+        </div>
+        <p>The tickets are issued by University Bus Ticketing System and operated by Campus Transport Authority. All technical support provided by Team Integer.</p>
+        <p class="powered">Powered by <strong>TEAM_INTEGER</strong></p>
+        <p><a href="/terms">Terms and Conditions</a> | <a href="/privacy">Privacy Policy</a></p>
+        <p class="copy">&copy; 2025 University Bus Ticket. Safe, Comfortable & Reliable.</p>
+
+        <div class="social-icons">
+            <a href="https://facebook.com" target="_blank"><img src="/images/facebook.png" alt="Facebook"></a>
+            <a href="https://youtube.com" target="_blank"><img src="/images/youtube.png" alt="YouTube"></a>
+            <a href="https://twitter.com" target="_blank"><img src="/images/twitter.png" alt="Twitter"></a>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+    function toggleDropdown() {
+        const dropdown = document.getElementById("profileDropdown");
+        dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+    }
+
+    window.onclick = function (e) {
+        if (!e.target.matches('.dropbtn')) {
+            const dropdown = document.getElementById("profileDropdown");
+            if (dropdown && dropdown.style.display === "block") {
+                dropdown.style.display = "none";
+            }
+        }
+    }
+
+
+
+    async function loadLocations() {
+        const fromRes = await fetch('/locations/from');
+        const toRes = await fetch('/locations/to');
+        const fromData = await fromRes.json();
+        const toData = await toRes.json();
+
+        const fromOptions = document.getElementById("fromOptions");
+        fromData.forEach(loc => {
+            const opt = document.createElement("option");
+            opt.value = loc;
+            fromOptions.appendChild(opt);
+        });
+
+        const toOptions = document.getElementById("toOptions");
+        toData.forEach(loc => {
+            const opt = document.createElement("option");
+            opt.value = loc;
+            toOptions.appendChild(opt);
+        });
+    }
+
+    window.onload = loadLocations;
+
+
+
+
+
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const timeSelect = document.getElementById("timeInput");
+        const dateInput = document.getElementById("dateInput");
+
+        const currentDate = new Date();
+        const currentTime = currentDate.getHours() * 100 + currentDate.getMinutes();
+
+        const today = new Date();
+        const tomorrow = new Date();
+        tomorrow.setDate(today.getDate() + 1);
+
+
+        function formatDate(date) {
+            const day = date.getDate();
+            const month = date.getMonth() + 1;
+            const year = date.getFullYear();
+            return year + '-' + (month < 10 ? '0' + month : month) + '-' + (day < 10 ? '0' + day : day);
+        }
+
+
+        dateInput.setAttribute("min", formatDate(today));
+        dateInput.setAttribute("max", formatDate(tomorrow));
+
+
+        dateInput.addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+
+
+            if (selectedDate.toDateString() === today.toDateString()) {
+                let options = timeSelect.options;
+                for (let i = 0; i < options.length; i++) {
+                    let optionValue = options[i].value.replace(":", "") * 1;
+                    if (optionValue < currentTime) {
+                        options[i].disabled = true;
+                    } else {
+                        options[i].disabled = false;
+                    }
+                }
+            } else {
+
+                let options = timeSelect.options;
+                for (let i = 0; i < options.length; i++) {
+                    options[i].disabled = false;
+                }
+            }
+        });
+    });
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

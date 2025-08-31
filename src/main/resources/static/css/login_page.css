@@ -1,0 +1,111 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    background: rgba(53, 184, 211, 0.96);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Container */
+.container {
+    width: 900px;
+    height: 550px;
+    display: flex;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: white;
+}
+
+/* Left Image Section */
+.image-side {
+    flex: 1;
+    background: #b2ebf2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-side img {
+    width: 90%;
+    height: auto;
+}
+
+/* Right Form Section */
+.form-side {
+    flex: 1;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+}
+
+.logo {
+    width: 130px;
+    margin-bottom: 17px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #00796b;
+}
+
+form {
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+input,
+select {
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+}
+
+button.btn-blue {
+    background-color: #00796b;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button.btn-blue:hover {
+    background-color: #004d40;
+}
+
+a {
+    color: #00796b;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+p {
+    font-size: 14px;
+    margin-top: 10px;
+    text-align: center;
+}

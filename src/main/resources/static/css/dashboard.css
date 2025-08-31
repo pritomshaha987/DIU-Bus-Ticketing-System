@@ -1,0 +1,432 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #cde4e2;
+    padding: 8px 40px;
+    color: #303737;
+}
+
+.logo img {
+
+    height: 70px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: bold;
+}
+
+.nav-links a, .dropbtn {
+    color: #303737;
+    background: none;
+    border: none;
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 99;
+}
+
+.dropdown-content a {
+    color: #333030;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+/* Main */
+
+.main-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-container {
+    flex: 1;
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0c0909;
+}
+
+.form-container input,
+.form-container select,
+.form-container button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+
+    border: 2px solid #c2dce4;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.form-container button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.image-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+
+
+
+.instruction-section {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 50px;
+    gap: 40px;
+    background-color: #f9f9f9;
+}
+
+.instruction-image img {
+    max-width: 500px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.instruction-text {
+    max-width: 600px;
+}
+
+.instruction-text h2 {
+    color: #004d40;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.instruction-text ul {
+    list-style: none;
+    padding: 0;
+}
+
+.instruction-text li {
+    margin-bottom: 15px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+.instruction-flow-section {
+    padding: 60px 20px;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+    /* পেজের ব্যাকগ্রাউন্ড যেইটা আছে সেইটাই থাকবে, নতুন background-color দিবো না */
+}
+
+.flow-title {
+    font-size: 32px;
+    margin-bottom: 50px;
+    color: #333333; /* তোমার পেজের normal text color এর সাথে match */
+    font-weight: bold;
+}
+
+.flow-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* ৪ টা করে আইটেম */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.flow-item {
+    background-color: #ffffff; /* box গুলা হালকা সাদা থাকবে */
+    border-radius: 12px;
+    padding: 25px 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0e0e0; /* হালকা border দিবো */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 280px; /* height যাতে সমান থাকে */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* হালকা shadow */
+}
+
+.flow-item img {
+    height: 70px;
+    margin-bottom: 15px;
+    object-fit: contain;
+}
+
+.flow-item h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #007bff; /* তোমার button color এর সাথে match */
+    font-weight: bold;
+}
+
+.flow-item p {
+    font-size: 14px;
+    color: #555555;
+    line-height: 1.6;
+}
+
+.flow-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* hover এ সুন্দর shadow দিবে */
+}
+
+/* Responsive (extra, চাইলে দিবে, ছোট স্ক্রিনে ২ টা করে দিবে) */
+@media (max-width: 992px) {
+    .flow-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .flow-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+.suggestions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #ccc;
+    max-height: 150px;
+    overflow-y: auto;
+    position: absolute;
+    background-color: white;
+    z-index: 1000;
+}
+
+.suggestions li {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.suggestions li:hover {
+    background-color: #f0f0f0;
+}
+
+
+
+
+
+/* Styles for the Notice Bar */
+.notice-bar {
+    background-color: #2b8e73; /* Green background */
+    color: white;
+    padding: 10px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    top: 80px; /* Adjust this value based on your navbar height */
+    z-index: 1000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: center;
+}
+
+.notice-message {
+    display: inline-block;
+    padding-left: 0;
+    animation: moveNotice 15s linear infinite;
+}
+
+/* Keyframes to move the notice from right to left */
+@keyframes moveNotice {
+    0% {
+        transform: translateX(170%);
+    }
+    100% {
+        transform: translateX(-170%);
+    }
+}
+
+
+.bus-routes {
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff;
+}
+
+.bus-routes h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #07358e;
+    font-weight: bold;
+}
+
+.routes-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.route-card {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.route-card:hover {
+    transform: scale(1.05);
+}
+
+.route-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.route-title {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+
+
+
+
+
+
+.footer {
+    background-color: #003566; /* Footer background color */
+    color: white; /* Text color */
+    text-align: center; /* Text alignment to center */
+    padding: 40px 20px; /* Padding to create space */
+    margin-top: 40px;
+    font-family: 'Arial', sans-serif; /* Font change */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto; /* Center content */
+}
+
+.footer-logos {
+    display: flex; /* Use flexbox to arrange logos in a row */
+    justify-content: center; /* Center the logos horizontally */
+    align-items: center; /* Center logos vertically */
+    margin-bottom: 20px; /* Add some space below the logos */
+}
+
+.footer-logos img {
+    height: 40px; /* Logo size */
+    margin: 0 15px; /* Margin between logos */
+}
+
+.footer a {
+    color: #a0d0ff; /* Link color */
+    text-decoration: none;
+    font-size: 16px; /* Font size for links */
+}
+
+.footer a:hover {
+    text-decoration: underline; /* Underline links on hover */
+    color: #fff; /* Change link color on hover */
+}
+
+.copy {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.social-icons {
+    display: flex; /* Use flexbox for the social icons */
+    justify-content: center; /* Center icons horizontally */
+    margin-top: 20px;
+}
+
+.social-icons a {
+    margin: 0 15px; /* Margin between icons */
+    transition: transform 0.3s ease; /* Transition for zoom effect */
+}
+
+.social-icons a:hover {
+    transform: scale(1.2); /* Slight zoom-in effect */
+}
+
+.social-icons img {
+    width: 35px;  /* Set icon size */
+    height: 35px;
+    transition: opacity 0.3s ease; /* Transition for opacity change */
+}
+
+.social-icons img:hover {
+    opacity: 0.7; /* Change opacity on hover */
+}
